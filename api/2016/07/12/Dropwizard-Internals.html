@@ -1,93 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-
-
-<!-- Mirrored from suzywu2014.github.io/api/2016/07/12/Dropwizard-Internals by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 11 Aug 2017 12:20:02 GMT -->
-<!-- Added by HTTrack -->
-<meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="description" content="Suzy Wu's blog">
-
-  <title>Dropwizard Internals - Krunal Patel</title>
-
-  <!--     <link rel="canonical" href="http://suzywu2014.github.io/api/2016/07/12/Dropwizard-Internals"> -->
-
-  <!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
-  <link rel="stylesheet" href="../../../../assets/themes/solid-state/css/main.css" />
-  <!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-  <!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
-
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-  <link rel="stylesheet" href="../../../../assets/themes/solid-state/css/syntax.css">
-  <!-- MathJax -->
-  <script src="../../../../../cdn.mathjax.org/mathjax/latest/MathJaxdda6.js?config=TeX-AMS-MML_HTMLorMML"
-    type="text/javascript"></script>
-
-  <script type="text/x-mathjax-config">
-	MathJax.Hub.Config({
-		extensions: ["tex2jax.js"],
-		jax: ["input/TeX", "output/HTML-CSS"],
-		tex2jax: {
-			<!-- inlineMath: [ ['$','$'], ["\\(","\\)"] ], -->
-			inlineMath: [ ['$','$'] ],
-			<!-- displayMath: [ ['$$','$$'], ["\\[","\\]"] ], -->
-			displayMath: [ ['$$','$$'] ],
-			processEscapes: true
-		},
-		"HTML-CSS": { availableFonts: ["TeX"] },
-		<!-- displayAlign: "left" -->
-	});
-	</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../../../../images/k.png" />
+  <title>Dropwizard Internals — Krunal Patel</title>
+  <meta name="description" content="Technical note: Dropwizard Internals" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../assets/css/style.css" />
 </head>
-
-
 <body>
-  <!-- Page Wrapper -->
-  <div id="page-wrapper">
-    <!-- Header -->
-    <header id="header" class="alt">
-      <h1><a href="index.html">Krunal Patel</a></h1>
-      <nav>
-        <a href="#menu">Menu</a>
-      </nav>
-    </header>
-
-    <!-- Menu -->
-    <nav id="menu">
-      <div class="inner">
-        <h2>Menu</h2>
-        <ul class="links">
-          <li><a href="../../../../index.html">Home</a></li>
-          <li><a href="../../../../resume.html">Resume</a></li>
-          <li><a href="../../../../resources.html">Resources</a></li>
-          <li><a href="../../../../categories.html">Notes</a></li>
-          <li><a href="../../../../archive.html">Archive</a></li>
-        </ul>
-        <a href="#" class="close">Close</a>
-      </div>
+  <header class="topbar" role="banner">
+    <a href="../../../../index.html" class="topbar__brand" aria-label="Krunal Patel — home">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Krunal Patel</span>
+    </a>
+    <nav class="topbar__nav" aria-label="Site navigation">
+      <ul id="topnav">
+        <li><a href="../../../../index.html">Home</a></li>
+        <li class="is-active-page"><a href="../../../../archive.html">Notes</a></li>
+        <li><a href="../../../../resources.html">Resources</a></li>
+      </ul>
     </nav>
-
-
-    <section id="wrapper">
-      <header>
-        <div class="inner">
-          <h2>Dropwizard Internals</h2>
-          <p>Posted by Krunal Patel on July 12, 2016</p>
-        </div>
-      </header>
-      <div class="wrapper">
-        <div class="inner">
-
-          <h1 id="startup-sequence">Startup Sequence</h1>
+    <nav class="topbar__actions" aria-label="Primary">
+      <a href="../../../../docs/KrunalCV.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Resume</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </nav>
+  </header>
+  <nav id="drawer" class="drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="drawer__close" type="button" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="../../../../index.html" data-drawer-link>Home</a>
+    <a href="../../../../archive.html" data-drawer-link>Notes</a>
+    <a href="../../../../resources.html" data-drawer-link>Resources</a>
+  </nav>
+<div class="shell"><main class="main page-inner"><article class="article prose reveal is-visible"><a class="back-link" href="../../../../archive.html">← All notes</a><h1>Dropwizard Internals</h1><p class="article__meta">Posted by Krunal Patel on July 12, 2016</p><h1 id="startup-sequence">Startup Sequence</h1>
 
           <h2 id="1-application-class">1. Application Class</h2>
 
@@ -162,61 +114,12 @@
 
         </div>
       </div>
-    </section>
-
-
-
-
-
-    
-            <center>
-                <ul class="actions">
-                    <li>
-                        <a href="#" class="button">Back to Top</a>
-                    </li>
-                </ul>
-            </center>
-            <!-- Footer -->
-    <section id="footer">
-      <div class="inner">
-
-        <ul class="copyright">
-          <center>
-            <span onclick="window.open('mailto:krunalwave@gmail.com', '_blank');" style="cursor: pointer;">
-              <i class="fa fa-envelope-square fa-2x" aria-hidden="true"></i>&nbsp;
-            </span>
-            <span onclick="window.open('https://github.com/krunalwave', '_blank');" style="cursor: pointer;">
-              <i class="fa fa-github-square fa-2x" aria-hidden="true"></i>&nbsp;
-            </span>
-            <span onclick="window.open('https://www.linkedin.com/in/krunalwave', '_blank');" style="cursor: pointer;">
-              <i class="fa fa-linkedin-square fa-2x" aria-hidden="true"></i>&nbsp;
-            </span>
-            <span onclick="window.open('https://www.x.com/krunalwave', '_blank');" style="cursor: pointer;">
-              <i class="fa fa-twitter-square fa-2x" aria-hidden="true"></i>&nbsp;
-            </span>
-            <br> Copyright &copy; Krunal Patel 2024
-          </center>
-        </ul>
-      </div>
-    </section>
-
+    </section></article>
+      <footer class="footer">
+        © <span id="year"></span> Krunal Patel · <a href="../../../../index.html">Portfolio</a>
+      </footer>
+    </main>
   </div>
-  <!-- Scripts -->
-  <script src="../../../../assets/themes/solid-state/js/skel.min.js"></script>
-  <script src="../../../../assets/themes/solid-state/js/jquery.min.js"></script>
-  <script src="../../../../assets/themes/solid-state/js/jquery.scrollex.min.js"></script>
-  <script src="../../../../assets/themes/solid-state/js/util.js"></script>
-  <!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-  <script src="../../../../assets/themes/solid-state/js/main.js"></script>
-
-
-
-
-
-
+  <script src="../../../../assets/js/main.js" defer></script>
 </body>
-
-
-<!-- Mirrored from suzywu2014.github.io/api/2016/07/12/Dropwizard-Internals by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 11 Aug 2017 12:20:02 GMT -->
-
 </html>

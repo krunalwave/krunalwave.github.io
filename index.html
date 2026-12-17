@@ -1,243 +1,617 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<meta http-equiv="content-type" content="text/html;charset=utf-8" />
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="Krunal's blog">
-    <title>Krunal Patel | Home - Krunal Patel</title>
-    <link rel="shortcut icon" type="image/png" href="images/k.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="images/k.png" />
 
-    <link rel="canonical" href="http://krunalwave.github.io/">
+  <title>Krunal Patel — Technical Lead, 5G NR System Integration &amp; Test</title>
+  <meta name="description" content="Technical Lead — 5G NR system integration, RAN protocol validation, O-RAN, and performance characterization. Bengaluru, India." />
+  <meta name="keywords" content="5G NR, RAN integration, O-RAN, MAC L2, protocol validation, Tejas Networks, Krunal Patel" />
+  <link rel="canonical" href="https://krunalwave.github.io/" />
+  <meta name="theme-color" content="#07080c" />
 
-    <!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
-    <link rel="stylesheet" href="assets/themes/solid-state/css/main.css" />
-    <!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
-    <!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://krunalwave.github.io/" />
+  <meta property="og:title" content="Krunal Patel — Technical Lead, 5G NR System Integration &amp; Test" />
+  <meta property="og:description" content="10+ years in 5G RAN integration, protocol debugging, O-RAN, and radio performance across Intel, Qualcomm, and Marvell platforms." />
+  <meta property="og:image" content="https://krunalwave.github.io/assets/img/profile_no_bg.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://krunalwave.github.io/assets/img/profile_no_bg.png" />
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    <link rel="stylesheet" href="assets/themes/solid-state/css/syntax.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- MathJax -->
-    <script type="text/javascript"
-        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-        </script>
-    <script type="text/x-mathjax-config">
-        MathJax.Hub.Config({ extensions: ["tex2jax.js"], jax: ["input/TeX", "output/HTML-CSS"], tex2jax: {
-        <!-- inlineMath: [ ['$','$'], ["\\(","\\)"] ], -->
-        inlineMath: [ ['$','$'] ],
-        <!-- displayMath: [ ['$$','$$'], ["\\[","\\]"] ], -->
-        displayMath: [ ['$$','$$'] ], processEscapes: true }, "HTML-CSS": { availableFonts: ["TeX"] },
-        <!-- displayAlign: "left" -->
-        });
-    </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Krunal Patel",
+    "url": "https://krunalwave.github.io/",
+    "image": "https://krunalwave.github.io/assets/img/profile_no_bg.png",
+    "jobTitle": "Lead Engineer – R&D, 5G NR System Integration",
+    "email": "krunalwave@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/krunalwave/",
+      "https://github.com/krunalwave"
+    ]
+  }
+  </script>
 </head>
-
-
 <body>
-    <!-- Page Wrapper -->
-    <div id="page-wrapper">
-        <!-- Header -->
-        <header id="header" class="alt">
-            <!-- <h1><a href="index.html">Krunal Patel</a></h1> -->
-            <h1>
-                <a href="index.html">Krunal Patel</a>
+
+  <canvas id="netbg" class="netbg" aria-hidden="true"></canvas>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ico-tower" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 5 9v2h2v9h10v-9h2V9l-7-6zm0 3.2 4.5 3.9v.9h-1.5v7h-6v-7H7.5v-.9L12 6.2z"/></symbol>
+    <symbol id="ico-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 12c2.5-3.5 4.5-3.5 7 0s4.5 3.5 7 0 4.5-3.5 6 0"/></symbol>
+    <symbol id="ico-signal" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20h2v-8H4v8zm5 0h2V8H9v12zm5 0h2V4h-2v16zm5 0h2V12h-2v8z"/></symbol>
+    <symbol id="ico-layers" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7l10 5 10-5-10-5zm0 8L4 7.5v3L12 15l8-4.5v-3L12 10zm0 6.5L4 14v3l8 4.5 8-4.5v-3l-8 4.5z"/></symbol>
+    <symbol id="ico-mimo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 18V6m8 12V4m8 14V8"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/><circle cx="20" cy="8" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="ico-chip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 8h8v8H8z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="ico-scope" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 14c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 20h6"/></symbol>
+    <symbol id="ico-fiber" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h16"/><circle cx="8" cy="12" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="ico-sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 6V3M12 21v-3M6 12H3M21 12h-3"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ico-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 14l3-4"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 14a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="ico-terminal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 17l6-6-6-6M12 19h8"/></symbol>
+    <symbol id="ico-git" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 3v12M18 9v12M6 15h12"/></symbol>
+    <symbol id="ico-award" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 21h8M12 17v4M7 4h10v7a5 5 0 0 1-10 0V4z"/></symbol>
+  </svg>
+
+  <header class="topbar" role="banner">
+    <a href="#home" class="topbar__brand" aria-label="Krunal Patel — home">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Krunal Patel</span>
+    </a>
+
+    <nav class="topbar__nav topbar__nav--wide" aria-label="Section navigation">
+      <ul id="topnav">
+        <li data-target="home"><a href="#home">Home</a></li>
+        <li data-target="about"><a href="#about">About</a></li>
+        <li data-target="experience"><a href="#experience">Experience</a></li>
+        <li data-target="education"><a href="#education">Education</a></li>
+        <li data-target="skills"><a href="#skills">Skills</a></li>
+        <li data-target="resume"><a href="#resume">Resume</a></li>
+        <li data-target="contact"><a href="#contact">Contact</a></li>
+        <li><a href="archive.html">Notes</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+
+    <nav class="topbar__actions" aria-label="Primary">
+      <a href="docs/KrunalCV.pdf" target="_blank" rel="noopener" class="btn btn--ghost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Resume
+      </a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <nav id="drawer" class="drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="drawer__close" type="button" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="#home" data-drawer-link>Home</a>
+    <a href="#about" data-drawer-link>About</a>
+    <a href="#experience" data-drawer-link>Experience</a>
+    <a href="#education" data-drawer-link>Education</a>
+    <a href="#skills" data-drawer-link>Skills</a>
+    <a href="#resume" data-drawer-link>Resume</a>
+    <a href="#contact" data-drawer-link>Contact</a>
+    <a href="archive.html" data-drawer-link>Notes</a>
+    <a href="resources.html" data-drawer-link>Resources</a>
+  </nav>
+
+  <div class="shell">
+    <main class="main" id="main">
+
+      <section id="home" class="hero">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <h1 class="hero__title">
+              <span class="hero__line hero__phrase">hi, I'm <span class="grad">Krunal</span>.</span>
+              <span class="hero__line hero__phrase">I make</span>
+              <span class="hero__line hero__phrase"><span class="grad">telecom&nbsp;systems</span></span>
+              <span class="hero__line">ship.</span>
             </h1>
-
-            <nav>
-                <a href="#menu">Menu</a>
-            </nav>
-        </header>
-
-        <!-- Menu -->
-        <nav id="menu">
-            <div class="inner">
-                <h2>Menu</h2>
-                <ul class="links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="resume.html">resume</a></li>
-                    <li><a href="resources.html">Resources</a></li>
-                    <li><a href="archive.html">Archive</a></li>
-                </ul>
-                <a href="#" class="close">Close</a>
+            <p class="hero__sub">
+              Technical Lead in Bengaluru — end-to-end 5G RAN system integration, protocol validation,
+              and performance characterization across RAN, radio, and 5G Core interfaces.
+            </p>
+            <div class="hero__role" aria-live="polite">
+              I'm a&nbsp;<span class="typed" id="typed">Technical Lead – 5G NR</span><span class="caret" aria-hidden="true"></span>
             </div>
-        </nav>
-
-        <!-- Banner -->
-        <section id="banner">
-            <div class="inner">
-                <div class="logo">
-                    <span class="icon fa-diamond"></span>
-                </div>
-                <h2>Krunal Patel</h2>
-                <p>Embedded Software Developer | Playing with 0<small>s</small> and 1<small>s</small></p>
+            <div class="hero__cta" style="margin-top: 32px;">
+              <a href="#experience" class="btn btn--primary">
+                see my work
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="docs/KrunalCV.pdf" target="_blank" rel="noopener" class="btn btn--ghost">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                download resume
+              </a>
             </div>
-        </section>
+          </div>
 
-        <!-- Wrapper -->
-        <section id="wrapper">
+          <div class="hero__art">
+            <div class="hero__waves" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/img/profile_no_bg.png" alt="Krunal Patel" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </section>
 
-            <!-- One -->
-            <section id="one" class="wrapper spotlight style1">
-                <div class="inner">
-                    <a href="#" class="image">
-                        <img src="images/pic01.jpg" alt="" />
-                    </a>
-                    <div class="content">
-                        <h2 class="major">About</h2>
-                        <p>Hi, my name is Krunal Patel.</br>
-                            An Embedded Software Developer.</br>
-                            I am passionate about coding and life.
-                        </p>
-                        <!-- <a href="about.html" class="special">Learn more</a> -->
-                    </div>
+      <section id="about" class="section reveal">
+        <div class="section__eyebrow"><svg class="ico ico-eyebrow" aria-hidden="true"><use href="#ico-signal"/></svg>01 — About</div>
+        <h2 class="section__title">A <span class="grad">5G NR integrator</span><br/>who debugs across every layer.</h2>
+        <p class="section__lead">
+          Technical Lead with 10+ years in end-to-end 5G RAN system integration, protocol validation,
+          and performance characterization across RAN, radio, and 5G Core interfaces — from MAC/L2
+          features through fronthaul IQ and FPGA bring-up.
+        </p>
+
+        <div class="about__grid">
+          <article class="card">
+            <div class="card__title-row">
+              <svg class="ico" aria-hidden="true"><use href="#ico-tower"/></svg>
+              <h3 class="card__title">what I do</h3>
+            </div>
+            <div class="card__body">
+              <p>
+                Lead O-RAN and non-O-RAN integration on Intel FlexRAN, Qualcomm QDU, and Marvell L1 —
+                MAC/L2 feature and scheduler validation, FAPI/IAPI and CU–DU debugging, and radio
+                performance across N28, N41, N50, and N78.
+              </p>
+              <p>
+                Algorithm-level work on closed-loop UL power control, Hybrid UL link adaptation,
+                ATB, and CSI-IM — not only feature sign-off, but tuning how the RAN behaves under load.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__title-row">
+              <svg class="ico" aria-hidden="true"><use href="#ico-layers"/></svg>
+              <h3 class="card__title">how I work</h3>
+            </div>
+            <div class="card__body">
+              <p>
+                Cross-layer RCA across NAS, RRC, PDCP, RLC, MAC, PHY, NGAP, F1AP, and XnAP —
+                correlating traces, PCAPs, fronthaul IQ, and UE behaviour with FPGA and RF teams
+                for early defect isolation.
+              </p>
+              <p>
+                Lead engineers through customer issues, regression automation (WiTA), and release
+                qualification. Earlier DSP L1 receiver validation for ATSC 3.0 and DVB-T2 grounds
+                the signal-level debugging I do today.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="about__stats" aria-label="Highlights">
+          <article class="stat">
+            <svg class="ico stat__ico" aria-hidden="true"><use href="#ico-tower"/></svg>
+            <div class="stat__num">10+</div>
+            <div class="stat__label">years in 5G / telecom</div>
+          </article>
+          <article class="stat">
+            <svg class="ico stat__ico" aria-hidden="true"><use href="#ico-wave"/></svg>
+            <div class="stat__num">4</div>
+            <div class="stat__label">NR bands · N28 N41 N50 N78</div>
+          </article>
+          <article class="stat">
+            <svg class="ico stat__ico" aria-hidden="true"><use href="#ico-chip"/></svg>
+            <div class="stat__num">3</div>
+            <div class="stat__label">chipset platforms · Intel · QCOM · Marvell</div>
+          </article>
+          <article class="stat">
+            <svg class="ico stat__ico" aria-hidden="true"><use href="#ico-gauge"/></svg>
+            <div class="stat__num">30%</div>
+            <div class="stat__label">faster regression cycle · WiTA</div>
+          </article>
+        </div>
+
+        <p class="about__award">
+          <span class="pill"><span class="dot" aria-hidden="true"></span><svg class="ico" aria-hidden="true" style="width:14px;height:14px"><use href="#ico-award"/></svg> Key Contributor Award · Tejas Networks · 2026</span>
+        </p>
+      </section>
+
+      <section id="experience" class="section reveal">
+        <div class="section__eyebrow"><svg class="ico ico-eyebrow" aria-hidden="true"><use href="#ico-signal"/></svg>02 — Experience</div>
+        <h2 class="section__title">shipping quality across the <span class="grad">RAN stack</span>.</h2>
+        <p class="section__lead">
+          From DSP demodulators and lunar telemetry to multi-vendor 5G NR release qualification in Bengaluru.
+        </p>
+
+        <div class="timeline">
+
+          <article class="tnode">
+            <div class="tcard">
+              <div class="tcard__head">
+                <div>
+                  <h3 class="tcard__title"><a href="https://www.tejasnetworks.com/" target="_blank" rel="noopener noreferrer">Tejas Networks Ltd.</a></h3>
+                  <div class="tcard__role">Lead Engineer – R&amp;D</div>
+                  <div class="tcard__dates">Oct 2022 — Present</div>
                 </div>
-            </section>
-
-            <!-- Two -->
-            <section id="two" class="wrapper alt spotlight style2">
-                <div class="inner">
-                    <a href="resume.html" class="image">
-                        <!-- <img src="http://kail.tv/wp-content/uploads/2015/09/MyCV-Logo-LG.png" alt="" /> -->
-                        <img src="images/cv.png" alt="cv images" />
-                    </a>
-                    <div class="content">
-                        <h2 class="major">Resume</h2>
-                        <p>I received my Master’s and Bachelor’s degrees in Electronics and Communication Engineering
-                            from GTUniversity.
-                        </p>
-                        <a href="resume.html" class="special">Learn more</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Three -->
-            <section id="three" class="wrapper spotlight style3">
-                <div class="inner">
-                    <a href="resources.html" class="image">
-                        <img src="images/pic03.jpg" alt="" />
-                    </a>
-                    <div class="content">
-                        <h2 class="major">Resources</h2>
-                        <p>Don't waste your time search for the same thing.</br>
-                            Here is where I collect the resources.
-                        </p>
-                        <a href="resources.html" class="special">Learn more</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- four -->
-            <section id="four" class="wrapper alt spotlight style2">
-                <div class="inner">
-                    <a href="categories.html" class="image">
-                        <img src="images/pic04.jpg" alt="" />
-                    </a>
-                    <div class="content">
-                        <h2 class="major">Tech Blogs</h2>
-                        <p>comprehension makes information become knowledge.</br>
-                            Here is where I take notes.
-                        </p>
-                        <a href="categories.html" class="special">Learn more</a>
-                    </div>
-                </div>
-            </section>
-            <!-- Five -->
-            <section id="five" class="wrapper alt style1">
-                <div class="inner">
-                    <h2 class="major">What interests me:</h2>
-                    <p></p>
-                    <section class="features">
-                        <article>
-                            <a href="#" class="image">
-                                <img src="images/pic05.jpg" alt="" />
-                            </a>
-                            <h3 class="major">Music</h3>
-                            <!-- <p>I am open to all kinds of music genres, but Folk and Rock music are my favorite. </p>
-						<a href="#" class="special">Learn more</a> -->
-                        </article>
-                        <article>
-                            <a href="#" class="image">
-                                <img src="images/pic06.jpg" alt="" />
-                            </a>
-                            <h3 class="major">Travel</h3>
-                            <!-- <p>
-						</p>
-						<a href="#" class="special">Learn more</a> -->
-                        </article>
-                        <article>
-                            <a href="#" class="image">
-                                <img src="images/pic07.jpg" alt="" />
-                            </a>
-                            <h3 class="major">Photography</h3>
-                            <!-- <p></p>
-						<a href="#" class="special">Learn more</a> -->
-                        </article>
-                        <article>
-                            <a href="#" class="image">
-                                <img src="images/pic08.jpg" alt="" />
-                            </a>
-                            <h3 class="major">Anything new to me </h3>
-                            <!-- <p></p>
-						<a href="#" class="special">Learn more</a> -->
-                        </article>
-                    </section>
-
-                </div>
-            </section>
-
-            <center>
-                <ul class="actions">
-                    <li>
-                        <a href="#" class="button">Back to Top</a>
-                    </li>
+              </div>
+              <ul class="tcard__chips" aria-label="Scope">
+                <li>N28</li><li>N41</li><li>N50</li><li>N78</li>
+                <li>Intel FlexRAN</li><li>Qualcomm QDU</li><li>Marvell L1</li>
+                <li>Tejas &amp; NEC RU</li>
+              </ul>
+              <div class="tcard__body">
+                <ul>
+                  <li>Lead end-to-end L1/L2/L3/OAM integration, system stability, and release qualification on O-RAN and non-O-RAN 5G RAN across multi-band deployments.</li>
+                  <li>Validate and enhance MAC/L2 features — closed-loop UL power control, link adaptation, HARQ, K2 TDD HARQ distribution, carrier aggregation, UE admission — plus MAC scheduler and DU RRM (PUCCH, PRB utilization, SU/MU-MIMO).</li>
+                  <li>Cross-layer protocol RCA across NAS, RRC, PDCP, RLC, MAC, PHY, NGAP, F1AP, and XnAP; cell reselection, paging, multi-AMF, and extended QCI scenarios.</li>
+                  <li>Debug eCPRI fronthaul with FPGA teams (SIB, SSB/PBCH, PDSCH) using Keysight WaveJudge and VSA — delay profile, EVM, and DL/UL timing alignment.</li>
+                  <li>Built WiTA: Python and Robot Framework regression automation on Jenkins, cutting regression cycle time by 30%; building a RAG-based agentic log-analysis framework.</li>
                 </ul>
-            </center>
-            <!-- Footer -->
-            <section id="footer">
-                <div class="inner">
+              </div>
+            </div>
+          </article>
 
-                    <ul class="copyright">
-                        <center>
-                            <span onclick="window.open('mailto:krunalwave@gmail.com', '_blank');"
-                                style="cursor: pointer;">
-                                <i class="fa fa-envelope-square fa-2x" aria-hidden="true"></i>&nbsp;
-                            </span>
-                            <span onclick="window.open('https://github.com/krunalwave', '_blank');"
-                                style="cursor: pointer;">
-                                <i class="fa fa-github-square fa-2x" aria-hidden="true"></i>&nbsp;
-                            </span>
-                            <span onclick="window.open('https://www.linkedin.com/in/krunalwave', '_blank');"
-                                style="cursor: pointer;">
-                                <i class="fa fa-linkedin-square fa-2x" aria-hidden="true"></i>&nbsp;
-                            </span>
-                            <span onclick="window.open('https://www.x.com/krunalwave', '_blank');"
-                                style="cursor: pointer;">
-                                <i class="fa fa-twitter-square fa-2x" aria-hidden="true"></i>&nbsp;
-                            </span>
-                            <br> Copyright &copy; Krunal Patel 2024
-                        </center>
-                    </ul>
+          <article class="tnode">
+            <div class="tcard">
+              <div class="tcard__head">
+                <div>
+                  <h3 class="tcard__title"><a href="https://saankhya.com/" target="_blank" rel="noopener noreferrer">Saankhya Labs Pvt. Ltd.</a></h3>
+                  <div class="tcard__role">Senior Member of Technical Staff (SMTS)</div>
+                  <div class="tcard__dates">Nov 2019 — Oct 2022</div>
                 </div>
-            </section>
+              </div>
+              <div class="tcard__body">
+                <ul>
+                  <li>Led N78 end-to-end integration on Intel FlexRAN with Foxconn RU and in-house Kaveri O-RU; O-RAN CU/DU/RU interoperability on Intel and Dell platforms.</li>
+                  <li>Troubleshot PTP/SyncE and early/late packet timing with Calnex Paragon NEO, PTP Grandmaster, GNSS holdover, and Fibrolan Falcon switches.</li>
+                  <li>Validated DL/UL throughput and RX diversity; Viavi TM500 and commercial UE scenarios with RRUs, RF attenuators, and shielded enclosures.</li>
+                  <li>End-to-end UE signalling through Attach Accept; QXDM and XCAL L3 analysis for CSFB, IMS/VoLTE, scheduling, PDCCH, and RLF root cause.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
 
-    </div>
-    <!-- Scripts -->
-    <script src="assets/themes/solid-state/js/skel.min.js"></script>
-    <script src="assets/themes/solid-state/js/jquery.min.js"></script>
-    <script src="assets/themes/solid-state/js/jquery.scrollex.min.js"></script>
-    <script src="assets/themes/solid-state/js/util.js"></script>
-    <!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-    <script src="assets/themes/solid-state/js/main.js"></script>
+          <article class="tnode">
+            <div class="tcard">
+              <div class="tcard__head">
+                <div>
+                  <h3 class="tcard__title">Ignitarium Technology Solutions Pvt. Ltd.</h3>
+                  <div class="tcard__role">Senior Engineer</div>
+                  <div class="tcard__dates">Jan 2017 — Nov 2019</div>
+                </div>
+              </div>
+              <div class="tcard__body">
+                <p class="tcard__client">Client: Saankhya Labs — PRUTHVI 3.0 &amp; 4.0 Universal Demodulator</p>
+                <p class="tcard__client-tag">DSP L1 receiver validation · ATSC 3.0 · DVB-T2</p>
+                <ul>
+                  <li>Module and E2E L1 demodulation validation — RF/ADC through OFDM, FFT, LDPC FEC, and L2/TLV interfaces; DekTec IQ stimuli and PLP verification.</li>
+                </ul>
+                <p class="tcard__client">Client: Team Indus — Lunar Mission</p>
+                <p class="tcard__client-tag">Spacecraft telemetry &amp; telecommand</p>
+                <ul>
+                  <li>Python utilities for telemetry packet handling and CSTOL procedure validation.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
 
+          <article class="tnode">
+            <div class="tcard">
+              <div class="tcard__head">
+                <div>
+                  <h3 class="tcard__title">Rex-Tone Industries Ltd.</h3>
+                  <div class="tcard__role">Project Engineer</div>
+                  <div class="tcard__dates">Jul 2015 — May 2016 · Vadodara</div>
+                </div>
+              </div>
+              <div class="tcard__body">
+                <ul>
+                  <li>PLC networking and SAP integration.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="tnode">
+            <div class="tcard">
+              <div class="tcard__head">
+                <div>
+                  <h3 class="tcard__title">Next Embedded Software Tech</h3>
+                  <div class="tcard__role">Engineer</div>
+                  <div class="tcard__dates">Jun 2014 — Jul 2015 · Vadodara</div>
+                </div>
+              </div>
+              <div class="tcard__body">
+                <ul>
+                  <li>SCADA / IIoT integration.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="education" class="section reveal">
+        <div class="section__eyebrow"><svg class="ico ico-eyebrow" aria-hidden="true"><use href="#ico-signal"/></svg>03 — Education</div>
+        <h2 class="section__title">engineering <span class="grad">foundation</span>.</h2>
+        <p class="section__lead">Electronics and communication engineering from Gujarat Technological University (GTU), Ahmedabad.</p>
+
+        <div class="edu-grid">
+          <article class="edu-card">
+            <div class="edu-card__top">
+              <span class="edu-card__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-6 10 6-10 6z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
+              </span>
+              <span class="edu-card__tag">Postgraduate</span>
+            </div>
+            <h3 class="edu-card__title">M.Tech — Electronics &amp; Communication</h3>
+            <p class="edu-card__org">Gujarat Technological University, Ahmedabad</p>
+            <p class="edu-card__dates">2012 — 2014</p>
+            <ul class="edu-card__chips">
+              <li>GPA 8.2 / 10</li>
+            </ul>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-card__top">
+              <span class="edu-card__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-6 10 6-10 6z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
+              </span>
+              <span class="edu-card__tag">Undergraduate</span>
+            </div>
+            <h3 class="edu-card__title">B.Tech — Electronics &amp; Communication</h3>
+            <p class="edu-card__org">Gujarat Technological University, Ahmedabad</p>
+            <p class="edu-card__dates">2008 — 2012</p>
+            <ul class="edu-card__chips">
+              <li>GPA 7.1 / 10</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="cert-card" style="margin-top:28px">
+          <div class="cert-card__mono" aria-hidden="true">
+            <svg class="ico" style="width:28px;height:28px"><use href="#ico-award"/></svg>
+          </div>
+          <div class="cert-card__body">
+            <p class="cert-card__org">Tejas Networks</p>
+            <h3 class="cert-card__title">Key Contributor Award — 2026</h3>
+            <ul class="cert-card__meta">
+              <li>Outstanding contribution to resolving 5G protocol test defects</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section id="skills" class="section reveal">
+        <div class="section__eyebrow"><svg class="ico ico-eyebrow" aria-hidden="true"><use href="#ico-signal"/></svg>04 — Skills</div>
+        <h2 class="section__title">the <span class="grad">RAN toolkit</span>.</h2>
+        <p class="section__lead">Core competencies from 5G NR system integration, protocol validation, and lab characterization — aligned with the CV.</p>
+
+        <div class="skills-grid">
+
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span>
+              <h3>5G RAN Integration</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">5G NR SA/NSA</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">O-RAN 7.2x CU/DU/RU</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">OpenRAN</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">gNB stack integration</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">RAN system integration</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">Release qualification</span></li>
+            </ul>
+          </article>
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span>
+              <h3>Protocols & Interfaces</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">NAS</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">RRC</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">PDCP</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">RLC</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">MAC</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">PHY</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">NGAP</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">F1AP</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">XnAP</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">FAPI</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">TAPI</span></li>
+            </ul>
+          </article>
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span>
+              <h3>MAC/L2 & Radio Features</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">Closed-loop UL power control</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">ATB</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">MAC scheduler</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">Carrier aggregation</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">Hybrid UL link adaptation</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">CQI / BLER / SINR</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">MCS adaptation</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">HARQ</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">CSI-RS / CSI-IM</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">RI / PMI</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">Timing advance</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">PUCCH / PUSCH</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">CU–DU flow control</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">TDD frame config</span></li>
+            </ul>
+          </article>
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-mimo"/></svg></span>
+              <h3>Radio Performance & Testing</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-gauge"/></svg></span><span class="tile__name">DL/UL throughput</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">RX diversity</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">VoNR / ViNR</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">Extended QCI</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-mimo"/></svg></span><span class="tile__name">SU-MIMO</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-mimo"/></svg></span><span class="tile__name">MU-MIMO</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-mimo"/></svg></span><span class="tile__name">Beamforming</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-signal"/></svg></span><span class="tile__name">Interop.</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-gauge"/></svg></span><span class="tile__name">Stability</span></li>
+            </ul>
+          </article>
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span>
+              <h3>Platforms & Test Equipment</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">Intel FlexRAN</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span><span class="tile__name">Qualcomm QDU</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span><span class="tile__name">Marvell L1</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span><span class="tile__name">Viavi TM500</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span><span class="tile__name">Keysight AirMosaic</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">WaveJudge</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">VSA</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span><span class="tile__name">Simnovus</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-mimo"/></svg></span><span class="tile__name">RF attenuators</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-tower"/></svg></span><span class="tile__name">Shielded enclosures</span></li>
+              <li class="tile" style="--c:#7c5cff"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-wave"/></svg></span><span class="tile__name">Commercial UEs</span></li>
+            </ul>
+          </article>
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span>
+              <h3>Debugging & Analysis</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">QXDM / QCAT</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">XCAL / XCAP</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">Wireshark</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">PCAP analysis</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">L1/L2/L3 debugging</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-layers"/></svg></span><span class="tile__name">FAPI analysis</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">Core-dump analysis</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-fiber"/></svg></span><span class="tile__name">Fronthaul IQ</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-sync"/></svg></span><span class="tile__name">Delay profile</span></li>
+              <li class="tile" style="--c:#b9ff66"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-scope"/></svg></span><span class="tile__name">EVM & timing</span></li>
+            </ul>
+          </article>
+          <article class="skill-cat">
+            <header class="skill-cat__head">
+              <span class="skill-cat__ico" aria-hidden="true"><svg class="ico"><use href="#ico-terminal"/></svg></span>
+              <h3>Automation & Tools</h3>
+            </header>
+            <ul class="tile-grid">
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-terminal"/></svg></span><span class="tile__name">Python</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-terminal"/></svg></span><span class="tile__name">Bash / Shell</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-terminal"/></svg></span><span class="tile__name">Robot Framework</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-terminal"/></svg></span><span class="tile__name">Linux</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-git"/></svg></span><span class="tile__name">Git</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-git"/></svg></span><span class="tile__name">Jenkins</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-gauge"/></svg></span><span class="tile__name">iPerf</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-git"/></svg></span><span class="tile__name">CI/CD validation</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-terminal"/></svg></span><span class="tile__name">WiTA</span></li>
+              <li class="tile" style="--c:#6be0b2"><span class="tile__ico" aria-hidden="true"><svg class="ico"><use href="#ico-chip"/></svg></span><span class="tile__name">C / C++</span></li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="resume" class="section reveal">
+        <div class="section__eyebrow"><svg class="ico ico-eyebrow" aria-hidden="true"><use href="#ico-signal"/></svg>05 — Resume</div>
+        <h2 class="section__title">grab the <span class="grad">full story</span>.</h2>
+        <p class="section__lead">
+          Prefer a PDF? Download the latest CV — experience, projects, and contact details in one file.
+        </p>
+
+        <div class="resume-card">
+          <div>
+            <h3>Krunal Patel — Technical Lead, 5G NR</h3>
+            <p>Grouped highlights on this page · Full MAC/L2, protocol, and lab detail in PDF</p>
+          </div>
+          <a href="docs/KrunalCV.pdf" target="_blank" rel="noopener" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            download resume
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" class="section reveal">
+        <div class="section__eyebrow"><svg class="ico ico-eyebrow" aria-hidden="true"><use href="#ico-signal"/></svg>06 — Contact</div>
+        <h2 class="section__title">let's <span class="grad">connect</span>.</h2>
+        <p class="section__lead">
+          For telecom integration roles, consulting, or a technical conversation — reach out through any channel below.
+        </p>
+
+        <div class="contact__grid">
+          <article class="contact-card">
+            <span class="contact-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <h3>Based in</h3>
+            <p>Bengaluru, Karnataka</p>
+            <p>India</p>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <h3>Email</h3>
+            <p><a href="mailto:krunalwave@gmail.com">krunalwave@gmail.com</a></p>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <h3>On the web</h3>
+            <div class="socials">
+              <a href="https://www.linkedin.com/in/krunalwave/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M18.5 18.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68 1.68 1.68 0 0 0-1.68-1.68 1.68 1.68 0 0 0-1.68 1.68 1.68 1.68 0 0 0 1.68 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <a href="https://github.com/krunalwave" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              </a>
+              <a href="https://www.x.com/krunalwave" target="_blank" rel="noopener noreferrer" aria-label="X">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <span class="contact-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <h3>Also on this site</h3>
+            <p><a href="archive.html">Technical notes</a> from earlier learning</p>
+            <p><a href="resources.html">Curated resources</a> and bookmarks</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        © <span id="year"></span> Krunal Patel · Bengaluru.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
-
 </html>
